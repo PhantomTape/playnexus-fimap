@@ -1,0 +1,239 @@
+.results-panel {
+  padding: 26px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 10;
+}
+
+.results-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding: 18px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 12px;
+  border: 1px solid rgba(0, 255, 65, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+.summary-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+  font-family: 'VT323', monospace;
+  color: rgba(0, 255, 65, 0.9);
+  flex-wrap: wrap;
+}
+
+.summary-item strong {
+  color: #00ff41;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.status-completed { color: #00ff88; text-shadow: 0 0 10px rgba(0, 255, 136, 0.8); font-weight: 700; }
+.status-running { color: #00ff41; text-shadow: 0 0 10px rgba(0, 255, 65, 0.8); font-weight: 700; animation: status-pulse 2s ease-in-out infinite; }
+.status-stopped { color: #ffaa00; text-shadow: 0 0 10px rgba(255, 170, 0, 0.8); font-weight: 700; }
+.status-error { color: #ff4444; text-shadow: 0 0 10px rgba(255, 68, 68, 0.8); font-weight: 700; }
+
+@keyframes status-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.type-badge {
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-family: 'VT323', monospace;
+  box-shadow: 0 0 15px currentColor;
+}
+
+.type-badge.lfi { background: rgba(0, 255, 65, 0.2); border: 1px solid #00ff41; color: #00ff41; }
+.type-badge.rfi { background: rgba(255, 140, 0, 0.2); border: 1px solid #ff8c00; color: #ff8c00; }
+
+.results-content {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.vulnerabilities-section {
+  margin-bottom: 30px;
+}
+
+.section-title {
+  font-size: 20px;
+  font-weight: 900;
+  font-family: 'Rajdhani', sans-serif;
+  margin-bottom: 20px;
+  color: #00ff41;
+  text-shadow: 0 0 20px rgba(0, 255, 65, 0.8);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.vulnerabilities-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 500px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.vuln-card {
+  padding: 18px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(0, 255, 65, 0.4);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.vuln-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 65, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.vuln-card:hover::before {
+  left: 100%;
+}
+
+.vuln-card:hover {
+  border-color: rgba(0, 255, 65, 0.7);
+  box-shadow: 0 0 35px rgba(0, 255, 65, 0.5), inset 0 0 20px rgba(0, 255, 65, 0.1);
+  transform: translateY(-2px);
+}
+
+.vuln-card.type-lfi { border-color: rgba(0, 255, 65, 0.5); }
+.vuln-card.type-rfi { border-color: rgba(255, 140, 0, 0.5); }
+
+.vuln-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.vuln-type {
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  color: #00ff41;
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(0, 255, 65, 0.8);
+  text-transform: uppercase;
+}
+
+.vuln-severity {
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'VT323', monospace;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 0 15px currentColor;
+}
+
+.vuln-severity.critical { background: rgba(255, 68, 68, 0.2); border: 1px solid #ff4444; color: #ff4444; }
+.vuln-severity.high { background: rgba(255, 136, 0, 0.2); border: 1px solid #ff8800; color: #ff8800; }
+.vuln-severity.medium { background: rgba(255, 255, 0, 0.2); border: 1px solid #ffff00; color: #ffff00; }
+.vuln-severity.low { background: rgba(0, 255, 136, 0.2); border: 1px solid #00ff88; color: #00ff88; }
+
+.vuln-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.detail-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 16px;
+  font-family: 'VT323', monospace;
+}
+
+.detail-label {
+  color: rgba(0, 255, 65, 0.7);
+  font-weight: 600;
+  min-width: 120px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.detail-value {
+  color: rgba(0, 255, 65, 0.9);
+  flex: 1;
+  word-break: break-word;
+}
+
+.code-text {
+  font-family: 'VT323', monospace;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 255, 65, 0.3);
+  color: #00ff41;
+  text-shadow: 0 0 5px rgba(0, 255, 65, 0.6);
+  font-size: 16px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 400px;
+  text-align: center;
+  color: rgba(0, 255, 65, 0.6);
+}
+
+.empty-icon {
+  font-size: 80px;
+  margin-bottom: 24px;
+  opacity: 0.5;
+  animation: float-icon 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgba(0, 255, 65, 0.5));
+}
+
+@keyframes float-icon {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(10deg); }
+}
+
+.empty-state h3 {
+  font-size: 28px;
+  margin-bottom: 12px;
+  color: rgba(0, 255, 65, 0.9);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  text-shadow: 0 0 20px rgba(0, 255, 65, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+.empty-state p {
+  font-size: 18px;
+  color: rgba(0, 255, 65, 0.6);
+  font-family: 'VT323', monospace;
+}

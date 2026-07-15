@@ -1,0 +1,294 @@
+.scan-panel {
+  padding: 26px;
+  overflow-y: auto;
+  max-height: 100%;
+  position: relative;
+  z-index: 10;
+}
+
+.panel-title {
+  font-size: 22px;
+  font-weight: 900;
+  margin-bottom: 24px;
+  text-align: center;
+  font-family: 'Rajdhani', sans-serif;
+  letter-spacing: 3px;
+}
+
+.scan-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-label {
+  font-size: 14px;
+  color: rgba(0, 255, 65, 0.9);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+}
+
+.circuit-input {
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(0, 255, 65, 0.4);
+  border-radius: 8px;
+  color: #00ff41;
+  font-size: 16px;
+  font-family: 'VT323', monospace;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.circuit-input:focus {
+  outline: none;
+  border-color: rgba(0, 255, 65, 0.8);
+  box-shadow: 
+    0 0 25px rgba(0, 255, 65, 0.5),
+    inset 0 0 20px rgba(0, 255, 65, 0.1);
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.circuit-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  color: rgba(0, 255, 65, 0.9);
+  font-size: 18px;
+  font-family: 'VT323', monospace;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.checkbox-label:hover {
+  background: rgba(0, 255, 65, 0.1);
+  border-color: rgba(0, 255, 65, 0.3);
+}
+
+.circuit-checkbox {
+  width: 20px;
+  height: 20px;
+  appearance: none;
+  background: rgba(0, 0, 0, 0.6);
+  border: 2px solid rgba(0, 255, 65, 0.5);
+  border-radius: 4px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+}
+
+.circuit-checkbox:checked {
+  background: linear-gradient(135deg, rgba(0, 255, 65, 0.3), rgba(255, 140, 0, 0.3));
+  border-color: #00ff41;
+  box-shadow: 
+    0 0 20px rgba(0, 255, 65, 0.7),
+    inset 0 0 10px rgba(0, 255, 65, 0.2);
+}
+
+.circuit-checkbox:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #00ff41;
+  font-size: 14px;
+  font-weight: bold;
+  text-shadow: 0 0 10px rgba(0, 255, 65, 0.8);
+}
+
+.circuit-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 4px;
+  outline: none;
+  border: 1px solid rgba(0, 255, 65, 0.3);
+  position: relative;
+}
+
+.circuit-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(135deg, #00ff41, #ff8c00);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 
+    0 0 15px rgba(0, 255, 65, 0.8),
+    0 0 30px rgba(255, 140, 0, 0.6);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.circuit-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 
+    0 0 25px rgba(0, 255, 65, 1),
+    0 0 50px rgba(255, 140, 0, 0.8);
+}
+
+.progress-container {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 10px;
+  border: 1px solid rgba(0, 255, 65, 0.4);
+  backdrop-filter: blur(10px);
+}
+
+.progress-bar {
+  flex: 1;
+  height: 10px;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 255, 65, 0.3);
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #00ff41 0%,
+    #00cc33 50%,
+    #ff8c00 100%
+  );
+  border-radius: 5px;
+  transition: width 0.3s ease;
+  box-shadow: 
+    0 0 20px rgba(0, 255, 65, 0.8),
+    inset 0 0 10px rgba(255, 255, 255, 0.2);
+  animation: progress-circuit 2s ease-in-out infinite;
+}
+
+@keyframes progress-circuit {
+  0%, 100% { 
+    box-shadow: 
+      0 0 20px rgba(0, 255, 65, 0.8),
+      inset 0 0 10px rgba(255, 255, 255, 0.2);
+  }
+  50% { 
+    box-shadow: 
+      0 0 30px rgba(0, 255, 65, 1),
+      inset 0 0 15px rgba(255, 255, 255, 0.3);
+  }
+}
+
+.progress-text {
+  font-size: 18px;
+  color: #00ff41;
+  font-weight: 700;
+  min-width: 50px;
+  text-align: right;
+  font-family: 'VT323', monospace;
+  text-shadow: 0 0 10px rgba(0, 255, 65, 0.8);
+}
+
+.scan-button {
+  padding: 16px 32px;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 255, 65, 0.2),
+    rgba(255, 140, 0, 0.15)
+  );
+  border: 2px solid rgba(0, 255, 65, 0.6);
+  border-radius: 10px;
+  color: #00ff41;
+  font-size: 18px;
+  font-weight: 700;
+  font-family: 'Rajdhani', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  backdrop-filter: blur(10px);
+  box-shadow: 
+    0 0 25px rgba(0, 255, 65, 0.4),
+    inset 0 0 20px rgba(0, 255, 65, 0.1);
+}
+
+.scan-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(0, 255, 65, 0.5),
+    rgba(255, 140, 0, 0.4)
+  );
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+}
+
+.scan-button:hover::before {
+  width: 400px;
+  height: 400px;
+}
+
+.scan-button:hover {
+  border-color: rgba(0, 255, 65, 1);
+  box-shadow: 
+    0 0 50px rgba(0, 255, 65, 0.9),
+    inset 0 0 30px rgba(0, 255, 65, 0.2);
+  transform: translateY(-2px);
+  color: #ffffff;
+}
+
+.scan-button.pulsing {
+  animation: button-circuit 2s ease-in-out infinite;
+}
+
+@keyframes button-circuit {
+  0%, 100% {
+    box-shadow: 
+      0 0 30px rgba(0, 255, 65, 0.6),
+      inset 0 0 20px rgba(0, 255, 65, 0.1);
+    border-color: rgba(0, 255, 65, 0.8);
+  }
+  50% {
+    box-shadow: 
+      0 0 60px rgba(0, 255, 65, 1),
+      inset 0 0 40px rgba(0, 255, 65, 0.3);
+    border-color: #00ff41;
+  }
+}
+
+.scan-button:active {
+  transform: translateY(0);
+}

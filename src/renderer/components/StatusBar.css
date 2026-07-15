@@ -1,0 +1,112 @@
+.status-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.95) 0%, rgba(10, 15, 10, 0.9) 100%);
+  backdrop-filter: blur(30px) saturate(160%);
+  -webkit-backdrop-filter: blur(30px) saturate(160%);
+  border-top: 1px solid rgba(0, 255, 65, 0.4);
+  z-index: 1000;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(0, 255, 65, 0.1);
+}
+
+.status-bar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  padding: 0 20px;
+  font-size: 16px;
+  font-family: 'VT323', monospace;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(0, 255, 65, 0.5);
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(0, 255, 65, 0.4);
+}
+
+.status-dot.active {
+  background: #00ff41;
+  box-shadow: 0 0 20px rgba(0, 255, 65, 0.9), 0 0 40px rgba(0, 255, 65, 0.5);
+  animation: status-circuit 2s ease-in-out infinite;
+}
+
+@keyframes status-circuit {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.9), 0 0 40px rgba(0, 255, 65, 0.5);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(0, 255, 65, 1), 0 0 60px rgba(0, 255, 65, 0.7);
+    transform: scale(1.2);
+  }
+}
+
+.status-text {
+  color: rgba(0, 255, 65, 0.9);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(0, 255, 65, 0.6);
+}
+
+.status-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-label {
+  color: rgba(0, 255, 65, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.progress-value {
+  color: #00ff41;
+  font-weight: 700;
+  font-family: 'VT323', monospace;
+  text-shadow: 0 0 10px rgba(0, 255, 65, 0.8);
+  min-width: 50px;
+  text-align: right;
+}
+
+.status-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(0, 255, 65, 0.8);
+  font-weight: 600;
+}
+
+.status-brand span:first-child {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  background: linear-gradient(135deg, #00ff41, #00cc33);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.brand-separator {
+  color: rgba(0, 255, 65, 0.5);
+  font-weight: 700;
+}
+
+.status-brand span:last-child {
+  font-family: 'VT323', monospace;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
